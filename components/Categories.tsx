@@ -1,16 +1,18 @@
 import {View, Text, ScrollView, TouchableOpacity, Image} from 'react-native'
 import React from 'react'
 import {heightPercentageToDP as hp} from "react-native-responsive-screen";
-import {categoryData} from "@/constants/data";
+import Animated, { FadeInDown} from "react-native-reanimated";
+import {Category} from "@/interface/Category";
 
 type Props = {
-    activeCategory: string;
-    setActiveCategory: React.Dispatch<React.SetStateAction<string>>;
+    activeCategoryId: string;
+    setActiveCategoryId: React.Dispatch<React.SetStateAction<string>>;
+    categories: Category[];
 };
 
-const Categories = ({activeCategory, setActiveCategory} : Props) => {
+const Categories = ({activeCategoryId, setActiveCategoryId, categories} : Props) => {
     return (
-        <View>
+        <Animated.View entering={FadeInDown.duration(500).springify()}>
             <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -19,15 +21,15 @@ const Categories = ({activeCategory, setActiveCategory} : Props) => {
             >
 
                 {
-                    categoryData.map((category, index) => {
-                        let isActive = activeCategory === category.name;
-                        let isActiveClass = isActive ? "bg-emerald-100" : "bg-black/10"
+                    categories.map((category, index) => {
+                        let isActive = activeCategoryId === category.$id;
+                        let isActiveClass = isActive ? "bg-emerald-600" : "bg-black/10"
                         return (
                             <TouchableOpacity
                                 key={index}
                                 className="flex items-center space-y-1"
                                 style={{ marginRight: 16 }}
-                                onPress={() => setActiveCategory(category.name)}
+                                onPress={() => setActiveCategoryId(category.$id)}
                             >
                                 <View
                                     className={"rounded-full p-[6px] " + isActiveClass}
@@ -47,7 +49,7 @@ const Categories = ({activeCategory, setActiveCategory} : Props) => {
                 }
 
             </ScrollView>
-        </View>
+        </Animated.View>
     )
 }
 export default Categories
