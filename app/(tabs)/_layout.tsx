@@ -41,6 +41,7 @@ const _Layout = () => {
                     alignItems: 'center',
                 },
                 tabBarStyle : {
+                    display: "none",
                     borderRadius:50,
                     marginHorizontal: 20,
                     marginBottom: 36,

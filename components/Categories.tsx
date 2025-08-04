@@ -3,6 +3,7 @@ import React from 'react'
 import {heightPercentageToDP as hp} from "react-native-responsive-screen";
 import Animated, { FadeInDown} from "react-native-reanimated";
 import {Category} from "@/interface/Category";
+import CachedImage from "@/components/CachedImage";
 
 type Props = {
     activeCategoryId: string;
@@ -34,8 +35,8 @@ const Categories = ({activeCategoryId, setActiveCategoryId, categories} : Props)
                                 <View
                                     className={"rounded-full p-[6px] " + isActiveClass}
                                 >
-                                    <Image
-                                        source={{uri: category.image}}
+                                    <CachedImage
+                                        uri={category.image}
                                         style={{width: hp(10), height: hp(10)}}
                                         className="rounded-full"
                                     />

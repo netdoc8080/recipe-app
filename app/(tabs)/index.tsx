@@ -8,6 +8,7 @@ import {Category} from "@/interface/Category";
 import Recipes from "@/components/Recipes";
 import {fetchCategories, fetchRecipesByCategory} from "@/service/appwrite";
 import {Recipe} from "@/interface/Recipe";
+import Loading from "@/components/Loading";
 
 export default function Index() {
 
@@ -51,12 +52,12 @@ export default function Index() {
                 />
 
                 {/*categories*/}
-                {categories.length > 0 && <Categories activeCategoryId={activeCategoryId}
+                {categories.length == 0 ? <Loading/> : <Categories activeCategoryId={activeCategoryId}
                             setActiveCategoryId={setActiveCategoryId}
                             categories={categories}/>}
 
             {/*    recipes*/}
-                {recipes.length > 0 && <Recipes recipes={recipes}/>}
+                {recipes.length == 0 ? <Loading size="large" className="mt-20"/> : <Recipes recipes={recipes}/>}
             </ScrollView>
         </View>
     );
